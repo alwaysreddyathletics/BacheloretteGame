@@ -1,0 +1,35 @@
+body { display:flex; flex-direction:column; height:100vh; font-size:clamp(14px,1.45vw,28px); overflow:hidden; }
+header { display:flex; justify-content:space-between; align-items:baseline; padding:.6em 1.4em .3em; }
+header .deco { font-size:1.4em; } #midnight { font-variant-numeric:tabular-nums; }
+main { flex:1; min-height:0; } .screen.active { height:100%; padding:.6em 1.4em; }
+footer { display:flex; justify-content:space-between; align-items:center; gap:1.5em; padding:.7em 1.4em; border-top:1px solid #4a3c20; min-height:4.6em; }
+.row { display:flex; gap:.7em; flex-shrink:0; }
+#scores { display:flex; flex-wrap:wrap; gap:.2em 1.3em; }
+#scores button { background:none; color:inherit; padding:.1em 0; } #scores b { color:var(--gold); margin-left:.35em; } #scores .bad { color:var(--red); }
+#scores .picking { border-bottom:2px solid var(--gold); }
+#h-lobby.active { display:grid; grid-template-columns:auto 1fr; gap:4em; align-items:center; padding:0 5em; }
+#qr { background:#fff; padding:1em; } #qr img,#qr canvas { width:17em; height:17em; display:block; } #qr canvas[style*="none"]{display:none}
+.join p { text-align:center; font-size:1.5em; margin-top:.7em; } #h-lobby h1 { font-size:4.6em; margin-bottom:.35em; }
+#joined { font-size:1.3em; } #lobby-names { display:flex; flex-wrap:wrap; gap:.4em 1.1em; font-size:1.7em; color:var(--gold); margin:.5em 0 1em; min-height:2.6em; align-content:start; }
+#lobby-names button { background:none; color:inherit; } #sound-status { margin-top:1em; }
+#board { display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:1.15fr repeat(6,1fr); gap:.4em; height:100%; }
+#board .cat { display:flex; align-items:center; justify-content:center; text-align:center; font-size:1.3em; padding:.2em; }
+#board button { background:var(--plum); color:var(--gold); font-weight:700; font-size:2.3em; padding-top:.15em; }
+#board button:hover:enabled { background:var(--plum-lit); } #board button.soon { font-size:1em; font-weight:400; }
+#board .used { background:#0e0713; }
+#h-clue.active { display:grid; grid-template-columns:1fr 9em; gap:2em; }
+.stage { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:1.1em; }
+.stage h2 { font-size:2em; } #c-double { font-size:2.6em; color:var(--champagne); }
+#c-text { font-size:3.3em; line-height:1.25; max-width:22em; } #c-count { font-size:1.3em; }
+.pole { position:relative; margin:1em 0; } .pole::before { content:""; position:absolute; left:50%; top:0; bottom:0; width:4px; margin-left:-2px; background:#6d5a35; }
+#ball { position:absolute; left:50%; top:0; width:5em; height:5em; margin-left:-2.5em; border-radius:50%;
+  background:repeating-linear-gradient(60deg,#0003 0 2px,transparent 2px .8em),repeating-linear-gradient(-60deg,#0003 0 2px,transparent 2px .8em),radial-gradient(circle at 35% 30%,#fff,var(--champagne) 25%,var(--gold) 65%,#8a5a14); box-shadow:0 0 3em #e3ae4a88; }
+#secs { position:absolute; left:50%; top:0; width:5em; margin-left:-2.5em; height:5em; display:grid; place-items:center; color:#1b0d05; font-weight:700; } #secs span { font-size:2.1em; padding-top:.15em; }
+#h-answers.active { display:flex; flex-direction:column; align-items:center; gap:.7em; text-align:center; }
+#h-answers h2 { font-size:1.5em; } #a-text { font-size:1.5em; max-width:44em; } #a-correct { font-size:2.8em; font-weight:700; color:var(--gold); }
+#a-list { display:grid; grid-template-columns:repeat(3,1fr); gap:.5em; width:100%; margin-top:.4em; }
+#a-list button { display:grid; grid-template-columns:1fr auto; text-align:left; background:var(--plum); color:var(--champagne); padding:.6em .9em .5em; border-left:.35em solid transparent; opacity:1; }
+#a-list .said { grid-column:1/-1; font-size:1.55em; font-weight:600; overflow-wrap:anywhere; } #a-list .right { border-color:var(--green); } #a-list .wrong { border-color:var(--red); }
+#a-list .winner { background:var(--gold); color:#1b0d05; } #a-list .winner .good { color:inherit; }
+#h-bet.active,#h-end.active { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:1em; }
+#h-bet h1,#h-end h1 { font-size:5em; } #h-bet p { font-size:2em; } #e-list { font-size:1.6em; columns:2; column-gap:4em; text-align:left; } #e-list div { display:flex; justify-content:space-between; gap:2em; break-inside:avoid; padding:.15em 0; } #e-list b { color:var(--gold); }

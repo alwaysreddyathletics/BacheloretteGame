@@ -1,0 +1,50 @@
+// Every question lives here. Only the TV page loads this file.
+// q = what the TV shows, a = the answer shown, ok = other answers to accept.
+// song = { artist, track } plays a preview clip on the TV.
+const VALUES = [200, 400, 600, 800, 1000, 1200];
+const CATEGORIES = [
+  { name: "2016 Called", clues: [
+    { q: "In the summer of 2016, this app had grown adults wandering through parks at midnight, trying to catch 'em all.", a: "Pokémon Go", ok: ["pokemon", "pokemongo"] },
+    { q: "This Cincinnati Zoo gorilla became the biggest meme of the year.", a: "Harambe" },
+    { q: "Everyone froze like statues while a camera moved through the room, usually to \"Black Beatles.\"", a: "The Mannequin Challenge", ok: ["mannequin"] },
+    { q: "\"Damn, Daniel! Back at it again with the white ____!\"", a: "Vans", ok: ["van"] },
+    { q: "Beyoncé dropped this visual album in April 2016 and sent the internet hunting for \"Becky with the good hair.\"", a: "Lemonade" },
+    { q: "He wore a red sweater, asked one question at a presidential debate and became an overnight celebrity.", a: "Ken Bone", ok: ["bone", "kenneth bone"] },
+  ]},
+  { name: "Now That's What I Call 2026", clues: [
+    { q: "Name the artist.", a: "Taylor Swift", ok: ["taylor", "swift", "t swift", "tswift"], song: { artist: "Taylor Swift", track: "Opalite" } },
+    { q: "Name the artist.", a: "Bruno Mars", ok: ["bruno"], song: { artist: "Bruno Mars", track: "I Just Might" } },
+    { q: "It spent more weeks at #1 than any song in Hot 100 history. Name the song.", a: "Choosin' Texas", ok: ["choosing texas"], song: { artist: "Ella Langley", track: "Choosin' Texas" } },
+    { q: "Name the artist.", a: "Bad Bunny", ok: ["benito"], song: { artist: "Bad Bunny", track: "DtMF" } },
+    { q: "Name the artist.", a: "Olivia Dean", song: { artist: "Olivia Dean", track: "Man I Need" } },
+    { q: "This song was written for which 2026 movie?", a: "Toy Story 5", ok: ["toy story", "toy story five"], song: { artist: "Taylor Swift", track: "I Knew It, I Knew You" } },
+  ]},
+  { name: "Ball Don't Lie", clues: [
+    { q: "This team won the 2026 NBA title, ending a 53-year drought.", a: "The New York Knicks", ok: ["knicks", "ny knicks", "new york"] },
+    { q: "This country beat Argentina 1-0 in the 2026 World Cup final.", a: "Spain" },
+    { q: "The Seahawks won Super Bowl LX by beating this team.", a: "The New England Patriots", ok: ["patriots", "pats", "new england"] },
+    { q: "This team won its first World Series ever in 2026.", a: "The Milwaukee Brewers", ok: ["brewers", "milwaukee"] },
+    { q: "She won Olympic gold for the U.S. in women's figure skating in 2026.", a: "Alysa Liu", ok: ["liu", "alyssa liu"] },
+    { q: "He scored the overtime goal that beat Canada and won the U.S. its first men's hockey gold since 1980.", a: "Jack Hughes", ok: ["hughes"] },
+  ]},
+  { name: "Reel Talk", clues: [
+    { q: "Miranda Priestly came back to the runway in this 2026 sequel. That's all.", a: "The Devil Wears Prada 2", ok: ["devil wears prada", "devil wears prada two"] },
+    { q: "Ryan Gosling teams up with a five-legged alien named Rocky to save the sun.", a: "Project Hail Mary", ok: ["hail mary"] },
+    { q: "Jaafar Jackson plays his own uncle in this movie with a one-word title.", a: "Michael", ok: ["michael jackson"] },
+    { q: "This movie won Best Picture at the 2026 Oscars.", a: "One Battle After Another", ok: ["battle after another"] },
+    { q: "Robert Downey Jr. returned to Marvel in 2026, but not as Iron Man. Name the villain he plays.", a: "Doctor Doom", ok: ["dr doom", "doom", "victor von doom"] },
+    { q: "She won the 2026 Best Actress Oscar for \"Hamnet.\"", a: "Jessie Buckley", ok: ["buckley", "jesse buckley"] },
+  ]},
+  { name: "Dropping the Ball", clues: [
+    { q: "Volunteers throw about 3,000 pounds of this over Times Square at midnight.", a: "Confetti" },
+    { q: "He took over \"New Year's Rockin' Eve\" from Dick Clark.", a: "Ryan Seacrest", ok: ["seacrest"] },
+    { q: "With no public bathrooms in the crowd, some people in Times Square famously wear these.", a: "Diapers", ok: ["diaper", "adult diapers", "depends"] },
+    { q: "Times Square is named after this newspaper, whose owner started the ball drop.", a: "The New York Times", ok: ["ny times", "nyt", "times", "nytimes"] },
+    { q: "The ball didn't drop in 1942 or 1943 because of this.", a: "World War II", ok: ["ww2", "wwii", "world war 2", "world war two", "second world war", "war", "blackout", "dimout"] },
+    { q: "The very first ball drop was on December 31 of this year.", a: "1907" },
+  ]},
+  // Group category: fill in like the ones above, easiest first.
+  { name: "The Group Chat", clues: [null, null, null, null, null, null] },
+];
+const FINAL = { category: "Songs You Mumble at Midnight", q: "This Scottish poet is credited with writing the words to \"Auld Lang Syne.\"", a: "Robert Burns", ok: ["burns", "robbie burns", "rabbie burns", "bobby burns"] };
+if (typeof module !== "undefined") module.exports = { VALUES, CATEGORIES, FINAL };
