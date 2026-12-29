@@ -248,7 +248,7 @@
     let currentQIndex = 0;
 
     new QRCode(document.getElementById('qr-code'), {
-      text: 'https://alwaysreddyathletics.github.io/BacheloretteGame/jake-ellese/',
+      text: new URL('.', location.href).href,
       width: 160, height: 160,
       colorDark: '#7a1515', colorLight: '#ffffff',
     });
