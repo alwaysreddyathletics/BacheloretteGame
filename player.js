@@ -1,4 +1,3 @@
-const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 let pid = store.get("nyeId");
 if (!pid) { pid = "p" + Math.random().toString(36).slice(2, 12); store.set("nyeId", pid); }
 $("name").value = store.get("nyeName") || "";
@@ -26,6 +25,8 @@ function watchMine() {
 }
 const nameOf = id => (players[id] || {}).name || "Someone";
 function wait(title, text) { $("wait-title").textContent = title; $("wait-text").textContent = text; show("p-wait"); }
+
+if (!room) wait("Scan the code on the TV", "Point your phone's camera at the TV to join the game.");
 
 function render() {
   if (!stateReady || !playersReady) return;

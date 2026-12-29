@@ -1,5 +1,5 @@
 const SECONDS = 30, FINAL_SECONDS = 45;
-const LINK = new URL(".", location.href).href;
+const LINK = new URL(".", location.href).href + "#" + room;
 let S = null, players = {}, answers = {}, bets = {}, answersRef = null, answersKey = null;
 
 new QRCode($("qr"), { text: LINK, width: 400, height: 400, colorDark: "#000000", colorLight: "#ffffff" });
