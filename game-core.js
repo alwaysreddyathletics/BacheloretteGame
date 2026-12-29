@@ -60,7 +60,21 @@ const Core = (() => {
     }
     return { scores, delta };
   }
+  // Who drinks after a clue. text goes on the TV, sips on each phone.
+  function drinks(subs, players, { winner, double, final, turn }) {
+    const sips = {}, wrong = subs.filter(s => !s.ok), n = double ? 2 : 1, amount = double ? "two sips" : "a sip";
+    if (!subs.some(s => s.ok)) {
+      Object.keys(players).forEach(id => { sips[id] = n; });
+      return { text: `Nobody got it. Everyone takes ${amount}.`, sips };
+    }
+    wrong.forEach(s => { sips[s.id] = n; });
+    const missed = wrong.length ? `Wrong answers take ${amount}.` : "";
+    if (final || !winner) return { text: missed || "Everyone got it. Cheers!", sips };
+    const name = (players[winner] || {}).name || "The winner";
+    const treat = [`${name} picks someone to take a sip.`, `${name} picks two people to tap glasses and drink.`, `${name} takes a victory sip with a partner.`][turn % 3];
+    return { text: [treat, missed].filter(Boolean).join(" "), sips };
+  }
   const money = n => (n < 0 ? "-$" : "$") + Math.abs(n || 0).toLocaleString("en-US");
-  return { normalize, isCorrect, collect, score, scoreFinal, maxBet, cleanBet, money };
+  return { normalize, isCorrect, collect, score, scoreFinal, drinks, maxBet, cleanBet, money };
 })();
 if (typeof module !== "undefined") module.exports = Core;

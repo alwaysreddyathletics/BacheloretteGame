@@ -35,5 +35,5 @@ const Music = (() => {
     }
     throw new Error("Couldn't play " + song.track);
   }
-  return { find, play, stop: () => audio.pause(), replay: () => { audio.currentTime = 0; return audio.play(); } };
+  return { find, play, stop: () => audio.pause(), mute: m => { audio.muted = m; }, replay: () => { audio.currentTime = 0; return audio.play(); } };
 })();

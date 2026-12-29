@@ -7,26 +7,27 @@
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="host.css">
 </head>
 <body>
-<header><span class="deco">Midnight Jeopardy</span><span id="midnight"></span></header>
+<header><span class="deco">Midnight Jeopardy</span><span id="doubles"></span><span class="right"><button id="mute"></button><span id="midnight"></span></span></header>
 <main>
 <section id="h-lobby" class="screen">
   <div class="join"><div id="qr"></div><p>Scan to play</p></div>
-  <div><h1 class="deco">Midnight Jeopardy</h1><p id="joined">Nobody has joined yet.</p><div id="lobby-names"></div>
+  <div><h1 class="deco">Midnight Jeopardy</h1><p id="joined">Nobody has joined yet.</p><p>Some clues come with a drink. Any drink counts.</p><div id="lobby-names"></div>
   <div class="row"><button class="primary" id="start">Start the game</button><button class="quiet" id="sound">Test the sound</button></div><p id="sound-status" role="status"></p></div>
 </section>
 <section id="h-board" class="screen"><div id="board"></div></section>
+<section id="h-splash" class="screen"><h1 class="deco" id="s-title"></h1><p id="s-text"></p></section>
 <section id="h-clue" class="screen">
-  <div class="stage"><h2 class="deco" id="c-cat"></h2><div id="c-double" class="deco" hidden>Double value</div><p id="c-text"></p>
+  <div class="stage"><h2 class="deco" id="c-cat"></h2><div id="c-double" class="deco" hidden>Double Jeopardy</div><p id="c-text"></p>
   <div id="c-song" hidden><button class="quiet" id="replay">Play the clip again</button><p id="song-msg" class="bad"></p></div>
   <p id="c-count"></p></div>
   <div class="pole" aria-hidden="true"><div id="ball"></div><div id="secs"></div></div>
 </section>
-<section id="h-answers" class="screen"><h2 class="deco" id="a-cat"></h2><p id="a-text"></p><div id="a-correct" hidden></div><div id="a-list"></div><p id="a-hint" hidden>Wrong call? Tap an answer to flip it.</p></section>
+<section id="h-answers" class="screen"><h2 class="deco" id="a-cat"></h2><p id="a-text"></p><div id="a-correct" hidden></div><p id="a-drink" hidden></p><div id="a-list"></div><p id="a-hint" hidden>Wrong call? Tap an answer to flip it.</p></section>
 <section id="h-bet" class="screen"><h1 class="deco">Final round</h1><p id="b-cat"></p><p id="b-count"></p></section>
 <section id="h-end" class="screen"><h1 class="deco" id="e-title"></h1><div id="e-list"></div></section>
 </main>
 <footer><div id="scores"></div><div class="row"><button class="quiet" id="alt" hidden></button><button class="primary" id="next" hidden></button></div></footer>
 <div id="banner" role="status" hidden></div>
 <script src="vendor/qrcode.min.js"></script>
-<script src="clues.js"></script><script src="game-core.js"></script><script src="vendor/mqtt.min.js"></script><script src="relay.js"></script><script src="music.js"></script><script src="host.js"></script>
+<script src="clues.js"></script><script src="game-core.js"></script><script src="vendor/mqtt.min.js"></script><script src="relay.js"></script><script src="music.js"></script><script src="sound.js"></script><script src="host.js"></script>
 </body></html>

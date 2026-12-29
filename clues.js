@@ -8,8 +8,8 @@ const CATEGORIES = [
     { q: "This Cincinnati Zoo gorilla became the biggest meme of the year.", a: "Harambe" },
     { q: "Everyone froze like statues while a camera moved through the room, usually to \"Black Beatles.\"", a: "The Mannequin Challenge", ok: ["mannequin"] },
     { q: "\"Damn, Daniel! Back at it again with the white ____!\"", a: "Vans", ok: ["van"] },
+    { q: "In October 2016, this app with looping six-second videos announced it was shutting down.", a: "Vine" },
     { q: "Beyoncé dropped this visual album in April 2016 and sent the internet hunting for \"Becky with the good hair.\"", a: "Lemonade" },
-    { q: "He wore a red sweater, asked one question at a presidential debate and became an overnight celebrity.", a: "Ken Bone", ok: ["bone", "kenneth bone"] },
   ]},
   { name: "Now That's What I Call 2026", clues: [
     { q: "Name the artist.", a: "Taylor Swift", ok: ["taylor", "swift", "t swift", "tswift"], song: { artist: "Taylor Swift", track: "Opalite" } },
@@ -17,7 +17,7 @@ const CATEGORIES = [
     { q: "It spent more weeks at #1 than any song in Hot 100 history. Name the song.", a: "Choosin' Texas", ok: ["choosing texas"], song: { artist: "Ella Langley", track: "Choosin' Texas" } },
     { q: "Name the artist.", a: "Bad Bunny", ok: ["benito"], song: { artist: "Bad Bunny", track: "DtMF" } },
     { q: "Name the artist.", a: "Olivia Dean", song: { artist: "Olivia Dean", track: "Man I Need" } },
-    { q: "This song was written for which 2026 movie?", a: "Toy Story 5", ok: ["toy story", "toy story five"], song: { artist: "Taylor Swift", track: "I Knew It, I Knew You" } },
+    { q: "This one is Harry Styles. Name the song.", a: "Aperture", song: { artist: "Harry Styles", track: "Aperture" } },
   ]},
   { name: "Ball Don't Lie", clues: [
     { q: "This team won the 2026 NBA title, ending a 53-year drought.", a: "The New York Knicks", ok: ["knicks", "ny knicks", "new york"] },
@@ -29,11 +29,11 @@ const CATEGORIES = [
   ]},
   { name: "Reel Talk", clues: [
     { q: "Miranda Priestly came back to the runway in this 2026 sequel. That's all.", a: "The Devil Wears Prada 2", ok: ["devil wears prada", "devil wears prada two"] },
+    { q: "Tom Holland swung back in this 2026 blockbuster, one of the year's biggest movies.", a: "Spider-Man: Brand New Day", ok: ["spiderman", "spider man", "brand new day", "spiderman brand new day"] },
     { q: "Ryan Gosling teams up with a five-legged alien named Rocky to save the sun.", a: "Project Hail Mary", ok: ["hail mary"] },
     { q: "Jaafar Jackson plays his own uncle in this movie with a one-word title.", a: "Michael", ok: ["michael jackson"] },
-    { q: "This movie won Best Picture at the 2026 Oscars.", a: "One Battle After Another", ok: ["battle after another"] },
     { q: "Robert Downey Jr. returned to Marvel in 2026, but not as Iron Man. Name the villain he plays.", a: "Doctor Doom", ok: ["dr doom", "doom", "victor von doom"] },
-    { q: "She won the 2026 Best Actress Oscar for \"Hamnet.\"", a: "Jessie Buckley", ok: ["buckley", "jesse buckley"] },
+    { q: "In \"Toy Story 5,\" the toys are up against Lilypad, who is this kind of gadget.", a: "A tablet", ok: ["ipad", "tablet computer", "kids tablet", "smart tablet"] },
   ]},
   { name: "Dropping the Ball", clues: [
     { q: "Volunteers throw about 3,000 pounds of this over Times Square at midnight.", a: "Confetti" },
@@ -46,5 +46,14 @@ const CATEGORIES = [
   // Group category: fill in like the ones above, easiest first.
   { name: "The Group Chat", clues: [null, null, null, null, null, null] },
 ];
-const FINAL = { category: "Songs You Mumble at Midnight", q: "This Scottish poet is credited with writing the words to \"Auld Lang Syne.\"", a: "Robert Burns", ok: ["burns", "robbie burns", "rabbie burns", "bobby burns"] };
-if (typeof module !== "undefined") module.exports = { VALUES, CATEGORIES, FINAL };
+const FINAL = { category: "New Year, Who Dis?", q: "January is named after this two-faced Roman god.", a: "Janus", ok: ["janis", "janice", "god janus"] };
+// Shown full screen after every sixth clue.
+const DRINK_BREAKS = [
+  "Anyone wearing something sparkly takes a sip.",
+  "Tap glasses with the person on your left, then you both take a sip.",
+  "Last person to touch their nose takes a sip.",
+  "Anyone who already broke a 2026 resolution takes a sip.",
+  "Whoever is in last place picks two people to take a sip.",
+  "Whoever is in first place makes a toast. Everybody drinks.",
+];
+if (typeof module !== "undefined") module.exports = { VALUES, CATEGORIES, FINAL, DRINK_BREAKS };

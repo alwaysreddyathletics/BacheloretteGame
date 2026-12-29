@@ -40,6 +40,8 @@ function render() {
   switch (S.phase) {
     case "lobby": return wait("You're in", "Watch the TV. The game starts once everyone has joined.");
     case "board": return S.picker === pid ? wait("Your pick", "Call out a category and a dollar amount.") : wait("Eyes on the TV", S.picker ? `${nameOf(S.picker)} is picking the next clue.` : "The next clue is coming up.");
+    case "double": return wait("Double Jeopardy!", `This clue is worth ${Core.money(c.value)}. Get it wrong and you lose that much.`);
+    case "drink": return wait("Drink break", S.splash);
     case "clue":
       if (myAnswer) return wait("Answer sent", `You said "${myAnswer.text}".`);
       $("clue-cat").textContent = c.final ? c.cat : `${c.cat}, ${Core.money(c.value)}`;
@@ -48,10 +50,10 @@ function render() {
       return;
     case "answers": return wait("Time's up", "Everyone's answers are on the TV.");
     case "result": {
-      const sub = (S.subs || []).find(s => s.id === pid), d = (S.delta || {})[pid] || 0;
+      const sub = (S.subs || []).find(s => s.id === pid), d = (S.delta || {})[pid] || 0, sips = ((S.drink || {}).sips || {})[pid];
       $("res-delta").textContent = d > 0 ? "+" + Core.money(d) : d < 0 ? Core.money(d) : sub && sub.ok ? "Right, but not first" : "No change";
       $("res-delta").className = "big " + (d > 0 ? "good" : d < 0 ? "bad" : "");
-      $("res-text").textContent = `The answer was ${c.answer}.`;
+      $("res-text").textContent = `The answer was ${c.answer}.` + (sips ? ` Take ${sips === 2 ? "two sips" : "a sip"}.` : S.winner === pid ? " Check the TV for your reward." : "");
       return show("p-result");
     }
     case "bet":

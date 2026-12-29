@@ -17,7 +17,7 @@ function freshState() {
   return { game: "g" + Date.now(), phase: "lobby", scores: {}, used: {}, doubles: [first, others[Math.floor(Math.random() * others.length)]] };
 }
 function newGame() {
-  Music.stop(); players = {}; answers = {}; bets = {};
+  Music.stop(); Sound.stopTheme(); players = {}; answers = {}; bets = {};
   S = freshState();
   root.set({ state: S }).catch(dbError);
   follow(); render();
@@ -35,6 +35,10 @@ function follow() {
 
 const currentClue = () => S.cur.final ? FINAL : CATEGORIES[S.cur.c].clues[S.cur.r];
 
+function pickClue(c, r) {
+  if (!S.doubles.includes(`${c}-${r}`)) return openClue(c, r);
+  save({ phase: "double", cur: { c, r, cat: CATEGORIES[c].name, value: VALUES[r] * 2, double: true } });
+}
 async function openClue(c, r) {
   const clue = CATEGORIES[c].clues[r], id = `${c}-${r}`, double = S.doubles.includes(id);
   const key = `${S.game}-${id}-${Date.now()}`;
@@ -42,7 +46,7 @@ async function openClue(c, r) {
   if (!clue.song) { cur.openedAt = serverNow(); cur.deadline = cur.openedAt + SECONDS * 1000; }
   $("song-msg").textContent = "";
   save({ phase: "clue", cur });
-  if (clue.song) await startSong(clue.song, key);
+  if (clue.song) await startSong(clue.song, key); else Sound.startTheme();
 }
 // Music clues start the timer once the clip is actually playing.
 async function startSong(song, key) {
@@ -55,21 +59,29 @@ async function startSong(song, key) {
 }
 function lock() {
   if (S.phase !== "clue") return;
-  Music.stop();
+  Music.stop(); Sound.stopTheme();
+  Sound.fx[S.cur.deadline && serverNow() >= S.cur.deadline ? "timeup" : "lock"]();
   save({ phase: "answers", subs: Core.collect(answers, players, currentClue(), S.cur.openedAt || serverNow()), base: S.scores || {} });
 }
 function grade(subs) {
   const base = S.base || {};
   const r = S.cur.final ? Core.scoreFinal(base, subs, bets) : Core.score(base, subs, S.cur.value);
-  const changes = { phase: "result", subs, scores: r.scores, delta: r.delta, cur: { ...S.cur, answer: currentClue().a } };
+  const changes = { phase: "result", subs, scores: r.scores, delta: r.delta, drink: Core.drinks(subs, players, { winner: r.winner, double: S.cur.double, final: S.cur.final, turn: Object.keys(S.used || {}).length }), cur: { ...S.cur, answer: currentClue().a } };
   if (!S.cur.final) { changes.winner = r.winner; changes.used = { ...S.used, [`${S.cur.c}-${S.cur.r}`]: true }; }
   save(changes);
 }
-function toBoard() { save({ phase: "board", picker: S.winner || S.picker || null, cur: null, subs: null, delta: null, base: null, winner: null }); }
+// After every sixth clue there's a drink break before the board comes back.
+function afterClue() {
+  const n = Object.keys(S.used || {}).length;
+  if (n % 6 || !DRINK_BREAKS[n / 6 - 1]) return toBoard();
+  save({ phase: "drink", picker: S.winner || S.picker || null, cur: null, winner: null, splash: DRINK_BREAKS[n / 6 - 1] });
+}
+function toBoard() { Music.stop(); Sound.stopTheme(); save({ phase: "board", splash: null, drink: null, picker: S.winner || S.picker || null, cur: null, subs: null, delta: null, base: null, winner: null }); }
 function startBets() { save({ phase: "bet", cur: { final: true, cat: FINAL.category } }); }
 function openFinal() {
   const now = serverNow();
   save({ phase: "clue", cur: { final: true, key: `${S.game}-final`, cat: FINAL.category, text: FINAL.q, openedAt: now, deadline: now + FINAL_SECONDS * 1000 } });
+  Sound.startTheme();
 }
 const anyLeft = () => playable().some(k => !(S.used || {})[k]);
 const ranked = () => Object.keys(players).map(id => ({ id, name: players[id].name, score: (S.scores || {})[id] || 0 })).sort((a, b) => b.score - a.score);
@@ -80,8 +92,18 @@ function buttons(next, alt) {
 function render() {
   if (!S) return;
   const ids = Object.keys(players), used = S.used || {}, c = S.cur || {};
-  drawScores();
+  drawScores(); cue(ids.length);
+  const left = S.doubles.filter(k => !used[k]).length;
+  $("doubles").textContent = S.phase !== "board" ? "" : left ? `${left} hidden Double Jeopardy ${left === 1 ? "square" : "squares"} left` : "";
   switch (S.phase) {
+    case "double": case "drink": {
+      const dbl = S.phase === "double";
+      $("h-splash").classList.toggle("double", dbl);
+      $("s-title").textContent = dbl ? "Double Jeopardy!" : "Drink break";
+      $("s-text").textContent = dbl ? `This clue is worth ${Core.money(c.value)}. Get it wrong and you lose that much, plus take two sips.` : S.splash;
+      buttons(dbl ? ["Show the clue", () => openClue(c.c, c.r)] : ["Back to the board", toBoard]);
+      return show("h-splash");
+    }
     case "lobby":
       $("joined").textContent = ids.length ? `${ids.length} ${ids.length === 1 ? "player" : "players"} in` : "Nobody has joined yet.";
       $("lobby-names").replaceChildren(...ids.map(id => { const b = el("button", "", players[id].name); b.title = "Remove"; b.onclick = () => confirm(`Remove ${players[id].name}?`) && root.child("players/" + id).remove(); return b; }));
@@ -90,7 +112,7 @@ function render() {
       $("board").replaceChildren(...CATEGORIES.map(x => el("div", "cat deco", x.name)),
         ...VALUES.flatMap((v, r) => CATEGORIES.map((x, i) => {
           const done = used[`${i}-${r}`], b = el("button", done ? "used" : x.clues[r] ? "" : "soon", done ? "" : x.clues[r] ? Core.money(v) : "Coming soon");
-          b.disabled = done || !x.clues[r]; b.onclick = () => openClue(i, r); return b;
+          b.disabled = done || !x.clues[r]; b.onclick = () => pickClue(i, r); return b;
         })));
       buttons(anyLeft() ? null : ["Go to the final round", startBets], anyLeft() ? ["Skip to the final round", () => confirm("Skip the rest of the board?") && startBets()] : ["New game", askNew]);
       return show("h-board");
@@ -100,13 +122,15 @@ function render() {
       $("c-double").hidden = !c.double; $("c-text").textContent = c.text;
       $("c-song").hidden = c.final || !currentClue().song;
       $("c-count").textContent = `${n} of ${ids.length} answered`;
-      buttons(["Show answers", lock], c.final ? null : ["Cancel this clue", () => { Music.stop(); toBoard(); }]);
+      buttons(["Show answers", lock], c.final ? null : ["Cancel this clue", toBoard]);
       return show("h-clue");
     }
     case "answers": case "result": {
       const done = S.phase === "result", subs = S.subs || [];
       $("a-cat").textContent = c.cat; $("a-text").textContent = c.text;
+      $("a-text").hidden = done; $("a-drink").hidden = !done; $("a-drink").textContent = (S.drink || {}).text || "";
       $("a-correct").hidden = !done; $("a-correct").textContent = c.answer || ""; $("a-hint").hidden = !done || !subs.length;
+      $("a-list").classList.toggle("many", subs.length > 9);
       $("a-list").replaceChildren(...subs.map((s, i) => {
         const d = (S.delta || {})[s.id] || 0;
         const b = el("button", done ? (s.ok ? "right" : "wrong") + (S.winner === s.id && !c.final ? " winner" : "") : "");
@@ -114,7 +138,7 @@ function render() {
         b.disabled = !done; b.onclick = () => grade(subs.map((x, j) => j === i ? { ...x, ok: !x.ok } : x));
         return b;
       }), ...(subs.length ? [] : [el("p", "", "Nobody answered this one.")]));
-      buttons(!done ? ["Show the correct answer", () => grade(subs)] : c.final ? ["Crown the winner", () => save({ phase: "end" })] : ["Back to the board", toBoard]);
+      buttons(!done ? ["Show the correct answer", () => grade(subs)] : c.final ? ["Crown the winner", () => save({ phase: "end" })] : ["Back to the board", afterClue]);
       return show("h-answers");
     }
     case "bet":
@@ -128,6 +152,22 @@ function render() {
       buttons(["New game", askNew]); return show("h-end");
     }
   }
+}
+// Plays one sound when the screen changes, someone joins or an answer comes in.
+let heard = null;
+function cue(joined) {
+  const now = { phase: S.phase, joined, answers: Object.keys(answers).length }, was = heard;
+  heard = now;
+  if (!was) return;
+  const fx = Sound.fx;
+  if (was.phase !== now.phase) {
+    if (now.phase === "board" && was.phase === "lobby") fx.board();
+    else if (now.phase === "clue") fx.open();
+    else if (now.phase === "result") fx[(S.subs || []).some(s => s.ok) ? "right" : "nobody"]();
+    else if (now.phase === "end") fx.win();
+    else if (["double", "drink", "bet"].includes(now.phase)) fx[now.phase]();
+  } else if (now.phase === "lobby" && now.joined > was.joined) fx.join();
+  else if (now.phase === "clue" && now.answers > was.answers) fx.answer();
 }
 const askNew = () => confirm("Start over? This clears all players and scores.") && newGame();
 function drawScores() {
@@ -149,9 +189,14 @@ $("sound").onclick = async () => {
   $("sound-status").textContent = "Checking…";
   const played = await Music.play({ artist: "ABBA", track: "Happy New Year" }).then(() => true, () => false);
   const ready = (await Promise.allSettled(songs.map(Music.find))).filter(r => r.status === "fulfilled").length;
-  $("sound-status").textContent = `${played ? "You should hear ABBA now." : "The test clip didn't play."} ${ready} of ${songs.length} song clips are ready.`;
+  const theme = await Sound.checkTheme();
+  $("sound-status").textContent = `${played ? "You should hear ABBA now." : "The test clip didn't play."} ${ready} of ${songs.length} song clips are ready. ${theme ? "The Jeopardy music is ready." : "The Jeopardy music didn't load, so a simple tune will play."}`;
   setTimeout(() => { if (S.phase === "lobby") Music.stop(); }, 8000);
 };
+const drawMute = () => { $("mute").textContent = Sound.muted ? "Turn sound on" : "Turn sound off"; };
+$("mute").onclick = () => { Sound.toggle(); drawMute(); };
+Music.mute(Sound.muted); drawMute();
+let lastTick = null;
 const pad = n => String(n).padStart(2, "0");
 setInterval(() => {
   const left = Math.floor((new Date(2027, 0, 1) - Date.now()) / 1000);
@@ -161,5 +206,7 @@ setInterval(() => {
   const y = Math.min(1, Math.max(0, 1 - ms / total));
   for (const id of ["ball", "secs"]) $(id).style.top = `calc(${y} * (100% - 5em))`;
   $("secs").replaceChildren(el("span", "", S.cur.deadline ? Math.max(0, Math.ceil(ms / 1000)) : "♪"));
+  const sec = Math.ceil(ms / 1000);
+  if (S.cur.deadline && sec !== lastTick) { lastTick = sec; if (sec > 0 && sec <= 5) Sound.fx.tick(); }
   if (S.cur.deadline && ms <= 0) lock();
 }, 100);

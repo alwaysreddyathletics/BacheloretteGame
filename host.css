@@ -33,3 +33,11 @@ footer { display:flex; justify-content:space-between; align-items:center; gap:1.
 #a-list .winner { background:var(--gold); color:#1b0d05; } #a-list .winner .good { color:inherit; }
 #h-bet.active,#h-end.active { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:1em; }
 #h-bet h1,#h-end h1 { font-size:5em; } #h-bet p { font-size:2em; } #e-list { font-size:1.6em; columns:2; column-gap:4em; text-align:left; } #e-list div { display:flex; justify-content:space-between; gap:2em; break-inside:avoid; padding:.15em 0; } #e-list b { color:var(--gold); }
+.right { display:flex; gap:1.5em; align-items:baseline; } #mute { background:none; color:var(--champagne); text-decoration:underline; text-underline-offset:.25em; }
+#a-drink { font-size:1.45em; }
+#h-splash.active { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6em; text-align:center; }
+#h-splash h1 { font-size:8em; } #h-splash p { font-size:2.6em; max-width:24em; line-height:1.3; }
+#h-splash.double { background:var(--gold); } #h-splash.double h1,#h-splash.double p { color:#1b0d05; }
+#h-splash.double h1 { animation:pop .9s cubic-bezier(.2,1.6,.4,1); }
+@keyframes pop { from { transform:scale(.1) rotate(-12deg); } to { transform:none; } }
+#a-list.many { grid-template-columns:repeat(4,1fr); } #a-list.many .said { font-size:1.25em; }
