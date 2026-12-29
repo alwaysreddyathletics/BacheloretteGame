@@ -43,6 +43,14 @@ const CATEGORIES = [
     { q: "The ball didn't drop in 1942 or 1943 because of this.", a: "World War II", ok: ["ww2", "wwii", "world war 2", "world war two", "second world war", "war", "blackout", "dimout"] },
     { q: "The very first ball drop was on December 31 of this year.", a: "1907" },
   ]},
+  { name: "What in the World", clues: [
+    { q: "The United States threw itself a birthday party on July 4, 2026. How old did it turn?", a: "250", ok: ["250 years", "250 years old", "250th", "two hundred fifty", "two hundred and fifty"] },
+    { q: "In April 2026, four astronauts flew around this for the first time since 1972.", a: "The Moon" },
+    { q: "He became the world's first trillionaire in June 2026, when SpaceX went public.", a: "Elon Musk", ok: ["elon", "musk"] },
+    { q: "On August 12, 2026, crowds in Iceland and Spain put on special glasses to watch this.", a: "A total solar eclipse", ok: ["eclipse", "solar eclipse", "total eclipse", "eclipse of the sun"] },
+    { q: "Dictionary.com's 2026 Word of the Year is this slang ending for going all in on something, as in \"looks____.\"", a: "Maxxing", ok: ["maxing", "looksmaxxing", "looksmaxing", "maxx", "max"] },
+    { q: "Oxford's 2026 Word of the Year mashes up two words to describe junky AI-made political content.", a: "Slopaganda", ok: ["slop aganda", "sloppaganda"] },
+  ]},
   // Group category: fill in like the ones above, easiest first.
   { name: "The Group Chat", clues: [null, null, null, null, null, null] },
 ];
@@ -54,6 +62,7 @@ const DRINK_BREAKS = [
   "Last person to touch their nose takes a sip.",
   "Anyone who already broke a 2026 resolution takes a sip.",
   "Whoever is in last place picks two people to take a sip.",
+  "Everyone born in the same month as someone else here takes a sip together.",
   "Whoever is in first place makes a toast. Everybody drinks.",
 ];
 if (typeof module !== "undefined") module.exports = { VALUES, CATEGORIES, FINAL, DRINK_BREAKS };

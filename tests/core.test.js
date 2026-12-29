@@ -1,8 +1,8 @@
 const test = require("node:test"), assert = require("node:assert");
 const C = require("../game-core.js"), { CATEGORIES, FINAL, VALUES } = require("../clues.js");
 const find = a => CATEGORIES.flatMap(c => c.clues).find(x => x && x.a === a);
-test("board is 6x6 and every clue accepts its own answers", () => {
-  assert.equal(CATEGORIES.length, 6);
+test("board is 7x6 and every clue accepts its own answers", () => {
+  assert.equal(CATEGORIES.length, 7);
   for (const c of CATEGORIES) { assert.equal(c.clues.length, VALUES.length);
     for (const x of c.clues.filter(Boolean)) for (const t of [x.a, ...(x.ok || [])]) assert.ok(C.isCorrect(t, x), t); }
   assert.ok(C.isCorrect("Janus", FINAL));

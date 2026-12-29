@@ -3,7 +3,7 @@
 **Why:** a party game for about 12 people in one room around a TV on Dec 31, 2026. Two hosts run it from the TV laptop and don't compete.
 
 **Rules (agreed)**
-- 6 categories x 6 clues, $200 to $1,200. "The Group Chat" stays blank until its clues arrive.
+- 7 categories x 6 clues, $200 to $1,200. "The Group Chat" stays blank until its clues arrive.
 - Everyone types an answer on their phone, one guess per clue, 30 seconds.
 - When time runs out or the host presses "Show answers", phones lock and the TV shows everyone's answers. Then the correct answer is revealed.
 - The fastest correct answer wins the money and picks next. Wrong answers lose it. Slower correct answers and blanks score 0.
