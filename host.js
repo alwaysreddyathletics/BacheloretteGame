@@ -12,8 +12,9 @@ function save(changes) {
   follow(); render();
 }
 const playable = () => CATEGORIES.flatMap((c, i) => c.clues.map((x, r) => x && `${i}-${r}`)).filter(Boolean);
+// Double Jeopardy only hides behind the harder squares, in two different categories.
 function freshState() {
-  const keys = playable(), first = keys[Math.floor(Math.random() * keys.length)];
+  const keys = playable().filter(k => VALUES[k.split("-")[1]] >= 800), first = keys[Math.floor(Math.random() * keys.length)];
   const others = keys.filter(k => k[0] !== first[0]);
   return { game: "g" + Date.now(), phase: "lobby", scores: {}, used: {}, doubles: [first, others[Math.floor(Math.random() * others.length)]] };
 }

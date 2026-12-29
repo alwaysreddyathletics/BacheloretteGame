@@ -8,7 +8,7 @@ const CATEGORIES = [
     { q: "This Cincinnati Zoo gorilla became the biggest meme of the year.", a: "Harambe" },
     { q: "Everyone froze like statues while a camera moved through the room, usually to \"Black Beatles.\"", a: "The Mannequin Challenge", ok: ["mannequin"] },
     { q: "\"Damn, Daniel! Back at it again with the white ____!\"", a: "Vans", ok: ["van"] },
-    { q: "In October 2016, this app with looping six-second videos announced it was shutting down.", a: "Vine" },
+    { q: "In 2016, the internet voted to give a British research ship this ridiculous name.", a: "Boaty McBoatface", ok: ["boaty", "boat mcboatface", "boaty mcboat face"] },
     { q: "Beyoncé dropped this visual album in April 2016 and sent the internet hunting for \"Becky with the good hair.\"", a: "Lemonade" },
   ]},
   { name: "Now That's What I Call 2026", clues: [
