@@ -51,7 +51,7 @@ const CATEGORIES = [
     { q: "Dictionary.com's 2026 Word of the Year is this slang ending for going all in on something, as in \"looks____.\"", a: "Maxxing", ok: ["maxing", "looksmaxxing", "looksmaxing", "maxx", "max"] },
     { q: "Oxford's 2026 Word of the Year mashes up two words to describe junky AI-made political content.", a: "Slopaganda", ok: ["slop aganda", "sloppaganda"] },
   ]},
-  // Group category: fill in like the ones above, easiest first.
+  // Private: the real clues and photos are encrypted in group.locked. Only the host link has the key.
   { name: "The Group Chat", clues: [null, null, null, null, null, null] },
 ];
 const FINAL = { category: "New Year, Who Dis?", q: "January is named after this two-faced Roman god.", a: "Janus", ok: ["janis", "janice", "god janus"] };

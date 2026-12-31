@@ -24,7 +24,7 @@ function newGame() {
   root.set({ state: S }).catch(dbError);
   follow(); render();
 }
-root.child("state").once("value").then(s => { S = s.val(); S ? (follow(), render()) : newGame(); }).catch(dbError);
+Promise.all([root.child("state").once("value"), groupReady]).then(([s, unlocked]) => { $("group-status").textContent = unlocked ? "The Group Chat is unlocked." : "The Group Chat is locked. Open the private host link to add it."; S = s.val(); S ? (follow(), render()) : newGame(); }).catch(dbError);
 root.child("players").on("value", s => { players = s.val() || {}; render(); }, dbError);
 root.child("bets").on("value", s => { bets = s.val() || {}; render(); }, dbError);
 function follow() {
@@ -121,7 +121,7 @@ function render() {
     case "clue": {
       const n = Object.keys(answers).filter(id => players[id]).length;
       $("c-cat").textContent = c.final ? c.cat : `${c.cat}, ${Core.money(c.value)}`;
-      $("c-double").hidden = !c.double; $("c-text").textContent = c.text;
+      $("c-double").hidden = !c.double; $("c-text").textContent = c.text; drawPhoto($("c-photo"), currentClue(), false);
       $("c-song").hidden = c.final || !currentClue().song;
       $("c-count").textContent = `${n} of ${ids.length} answered`;
       buttons(["Show answers", lock], c.final ? null : ["Cancel this clue", toBoard]);
@@ -129,6 +129,7 @@ function render() {
     }
     case "answers": case "result": {
       const done = S.phase === "result", subs = S.subs || [];
+      drawPhoto($("a-photo"), currentClue(), done);
       $("a-cat").textContent = c.cat; $("a-text").textContent = c.text;
       $("a-text").hidden = done; $("a-drink").hidden = !done; $("a-drink").textContent = (S.drink || {}).text || "";
       $("a-correct").hidden = !done; $("a-correct").textContent = c.answer || ""; $("a-hint").hidden = !done || !subs.length;

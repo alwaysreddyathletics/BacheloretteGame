@@ -25,7 +25,8 @@ footer { display:flex; justify-content:space-between; align-items:center; gap:1.
 #ball { position:absolute; left:50%; top:0; width:5em; height:5em; margin-left:-2.5em; border-radius:50%;
   background:repeating-linear-gradient(60deg,#0003 0 2px,transparent 2px .8em),repeating-linear-gradient(-60deg,#0003 0 2px,transparent 2px .8em),radial-gradient(circle at 35% 30%,#fff,var(--champagne) 25%,var(--gold) 65%,#8a5a14); box-shadow:0 0 3em #e3ae4a88; }
 #secs { position:absolute; left:50%; top:0; width:5em; margin-left:-2.5em; height:5em; display:grid; place-items:center; color:#1b0d05; font-weight:700; } #secs span { font-size:2.1em; padding-top:.15em; }
-#h-answers.active { display:flex; flex-direction:column; align-items:center; gap:.7em; text-align:center; }
+#h-answers.active { display:flex; gap:2em; }
+.a-main { flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; gap:.7em; text-align:center; }
 #h-answers h2 { font-size:1.5em; } #a-text { font-size:1.5em; max-width:44em; } #a-correct { font-size:2.8em; font-weight:700; color:var(--gold); }
 #a-list { display:grid; grid-template-columns:repeat(3,1fr); gap:.5em; width:100%; margin-top:.4em; }
 #a-list button { display:grid; grid-template-columns:1fr auto; text-align:left; background:var(--plum); color:var(--champagne); padding:.6em .9em .5em; border-left:.35em solid transparent; opacity:1; }
@@ -41,3 +42,13 @@ footer { display:flex; justify-content:space-between; align-items:center; gap:1.
 #h-splash.double h1 { animation:pop .9s cubic-bezier(.2,1.6,.4,1); }
 @keyframes pop { from { transform:scale(.1) rotate(-12deg); } to { transform:none; } }
 #a-list.many { grid-template-columns:repeat(4,1fr); } #a-list.many .said { font-size:1.25em; }
+.photo { overflow:hidden; border:.25em solid var(--gold); flex-shrink:0; }
+.photo img { width:100%; height:100%; display:block; object-fit:cover; transform:var(--zoom); transition:transform 2.6s cubic-bezier(.6,0,.2,1); }
+.photo.full img { transform:none; }
+#c-photo { height:18em; position:relative; } #c-photo:not([hidden]) + #c-text { font-size:2.2em; }
+#c-photo img { position:absolute; max-width:none; transform:none; object-fit:fill; }
+#a-photo { height:100%; aspect-ratio:var(--ratio); }
+#a-photo:not([hidden]) + .a-main #a-list { grid-template-columns:repeat(2,1fr); } #a-photo:not([hidden]) + .a-main #a-list.many { grid-template-columns:repeat(3,1fr); }
+#a-photo:not([hidden]) + .a-main .said { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #a-photo:not([hidden]) + .a-main #a-list button { min-width:0; }
+main { overflow:hidden; } footer { position:relative; z-index:2; background:var(--black); }
+#h-clue.active { grid-template-rows:minmax(0,1fr); }
